@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "apps": [
+    {
+      "id": "youtube", "name": "YouTube Shorts",
+      "packages": ["com.google.android.youtube", "app.revanced.android.youtube", "app.rvx.android.youtube", "com.vanced.android.youtube"],
+      "viewIds": ["reel_player_underlay", "reel_watch_player", "reel_player_page_container"]
+    },
+    {
+      "id": "instagram", "name": "Instagram Reels",
+      "packages": ["com.instagram.android", "com.instagram.lite"],
+      "viewIds": ["clips_video_container", "clips_viewer_view_pager", "clips_viewer_container"]
+    },
+    {
+      "id": "facebook", "name": "Facebook Reels",
+      "packages": ["com.facebook.katana", "com.facebook.lite"],
+      "descriptions": ["Reels viewer", "Reel by"],
+      "note": "Facebook hides its view IDs, so this matches on-screen labels and may need tuning."
+    },
+    {
+      "id": "snapchat", "name": "Snapchat Spotlight",
+      "packages": ["com.snapchat.android"],
+      "viewIds": ["spotlight_view_count", "spotlight_container"]
+    },
+    { "id": "tiktok", "name": "TikTok", "packages": ["com.zhiliaoapp.musically", "com.ss.android.ugc.trill"], "wholeApp": true },
+    { "id": "moj", "name": "Moj", "packages": ["in.mohalla.video"], "wholeApp": true },
+    { "id": "josh", "name": "Josh", "packages": ["com.eterno.shortvideos"], "wholeApp": true },
+    { "id": "sharechat", "name": "ShareChat", "packages": ["in.mohalla.sharechat"], "wholeApp": true },
+    { "id": "takatak", "name": "MX TakaTak", "packages": ["com.next.innovation.takatak"], "wholeApp": true },
+    { "id": "chingari", "name": "Chingari", "packages": ["io.chingari.app"], "wholeApp": true }
+  ],
+  "browser": {
+    "id": "browser", "name": "Browsers",
+    "urlBarIds": ["url_bar", "url_field", "mozac_browser_toolbar_url_view", "location_bar_edit_text", "address_bar_edit_text", "search_box", "url_edit_text", "omnibarTextInput", "addressbarEdit"],
+    "urlPatterns": ["youtube.com/shorts", "instagram.com/reels", "instagram.com/reel/", "facebook.com/reel", "snapchat.com/spotlight", "tiktok.com"]
+  }
+}

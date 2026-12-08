@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">ANCHOR</string>
+    <string name="a11y_description">ANCHOR reads what is on screen only inside short-video apps and browsers, to spot Reels, Shorts and similar feeds and take you back out of them. Nothing leaves your phone: ANCHOR has no internet access.</string>
+</resources>

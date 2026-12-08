@@ -1,0 +1,9 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Simple anchor mark: ring, shank, stock and curved arms. -->
+    <path android:strokeColor="#5EE29A" android:strokeWidth="4.5" android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M54,33 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M54,38 L54,76 M44,46 L64,46 M34,62 Q36,76 54,77 Q72,76 74,62" />
+    <path android:fillColor="#5EE29A" android:pathData="M30,64 L34,57 L38,64 Z M70,64 L74,57 L78,64 Z" />
+</vector>

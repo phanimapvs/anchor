@@ -1,0 +1,15 @@
+*.iml
+.gradle/
+.idea/
+.kotlin/
+build-shots/
+build/
+keystore.properties
+keystore/
+local.properties
+releases/
+tools/fooddb-builder/raw/
+
+# Signing secrets
+*.jks
+*.keystore

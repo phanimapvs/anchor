@@ -42,6 +42,11 @@ class Settings(context: Context) {
         disabledApps = sp.getStringSet(DISABLED_APPS, emptySet())!!.toSet(),
     )
 
+    /** The person agreed to the Accessibility explainer (Google Play prominent-disclosure rule). */
+    val accessibilityConsent: Boolean get() = sp.getBoolean(A11Y_CONSENT, false)
+
+    fun giveAccessibilityConsent() = write { putBoolean(A11Y_CONSENT, true) }
+
     fun setEnabled(on: Boolean) = write { putBoolean(ENABLED, on) }
 
     /** Starts a break; returns the wall-clock time it ends (for display). */
@@ -96,6 +101,7 @@ class Settings(context: Context) {
 
     private companion object {
         const val ENABLED = "enabled"
+        const val A11Y_CONSENT = "a11y_consent"
         const val PAUSED_UNTIL = "paused_until"
         const val PAUSE_START_ELAPSED = "pause_start_elapsed"
         const val PAUSE_END_ELAPSED = "pause_end_elapsed"

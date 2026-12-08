@@ -31,9 +31,12 @@ object SystemChecks {
 
     fun appInfo(ctx: Context) = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${ctx.packageName}"))
 
-    @android.annotation.SuppressLint("BatteryLife")
-    fun batteryExemption(ctx: Context) =
-        Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:${ctx.packageName}"))
+    /** Opens App info, where Battery › Unrestricted lives. Avoids the Play-restricted direct-request permission. */
+    fun batterySettings(ctx: Context) = appInfo(ctx)
+
+    const val PRIVACY_URL = "https://github.com/phanimapvs/anchor/blob/main/PRIVACY.md"
+
+    fun privacyPolicy() = Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))
 
     fun notificationSettings(ctx: Context) =
         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName)

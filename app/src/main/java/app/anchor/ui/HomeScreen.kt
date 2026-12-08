@@ -111,6 +111,7 @@ fun HomeScreen() {
     var pinGate by remember { mutableStateOf<Pair<String, () -> Unit>?>(null) }
     fun guarded(reason: String, action: () -> Unit) { if (hasPin) pinGate = reason to action else action() }
     var creatingPin by remember { mutableStateOf(false) }
+    var showDisclosure by remember { mutableStateOf(false) }
 
     val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         setup = SystemChecks.status(ctx)
@@ -147,9 +148,12 @@ fun HomeScreen() {
         if (!setup.ready || !setup.battery || !setup.notifications) {
             SetupCard(
                 setup = setup,
-                onAccessibility = { ctx.startActivity(SystemChecks.accessibilitySettings()) },
+                onAccessibility = {
+                    if (app.settings.accessibilityConsent) ctx.startActivity(SystemChecks.accessibilitySettings())
+                    else showDisclosure = true
+                },
                 onRestricted = { ctx.startActivity(SystemChecks.appInfo(ctx)) },
-                onBattery = { ctx.startActivity(SystemChecks.batteryExemption(ctx)) },
+                onBattery = { ctx.startActivity(SystemChecks.batterySettings(ctx)) },
                 onNotifications = {
                     if (Build.VERSION.SDK_INT >= 33) notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
                     else ctx.startActivity(SystemChecks.notificationSettings(ctx))
@@ -209,11 +213,26 @@ fun HomeScreen() {
             "ANCHOR has no internet access. It only looks at the screen inside the apps listed above and your browsers.",
             color = Palette.muted, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
         )
+        Text(
+            "Privacy policy",
+            color = Palette.mint, fontSize = 13.sp, textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().clickable {
+                runCatching { ctx.startActivity(SystemChecks.privacyPolicy()) }
+            }.padding(vertical = 6.dp),
+        )
     }
 
     pinGate?.let { (reason, action) ->
         VerifyPinDialog(reason, app.settings::checkPin, onDismiss = { pinGate = null }) { pinGate = null; action() }
     }
+    if (showDisclosure) AccessibilityDisclosure(
+        onDecline = { showDisclosure = false },
+        onAgree = {
+            app.settings.giveAccessibilityConsent()
+            showDisclosure = false
+            ctx.startActivity(SystemChecks.accessibilitySettings())
+        },
+    )
     if (creatingPin) CreatePinDialog(onDismiss = { creatingPin = false }) { app.settings.setPin(it); creatingPin = false }
 }
 
@@ -292,7 +311,7 @@ private fun SetupCard(
                 onClick = onRestricted,
             )
         }
-        Step(setup.battery, "Let it run in the background", "Stops the phone from closing ANCHOR to save battery.", onBattery)
+        Step(setup.battery, "Let it run in the background", "App info › Battery › Unrestricted. Stops the phone from closing ANCHOR.", onBattery)
         Step(setup.notifications, "Allow notifications", "Shows the countdown while blocking is paused.", onNotifications)
     }
 }

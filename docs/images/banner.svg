@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E1412"/>
+      <stop offset="1" stop-color="#080B0A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.22" cy="0.5" r="0.35">
+      <stop offset="0" stop-color="#5EE29A" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#5EE29A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5EE29A"/>
+      <stop offset="1" stop-color="#2E8F5E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="400" rx="28" fill="url(#bg)"/>
+  <rect width="1280" height="400" rx="28" fill="url(#glow)"/>
+  <circle cx="280" cy="200" r="118" fill="none" stroke="#1C3A2A" stroke-width="16"/>
+  <circle cx="280" cy="200" r="118" fill="none" stroke="url(#ring)" stroke-width="16" stroke-linecap="round"
+          stroke-dasharray="741" stroke-dashoffset="0" transform="rotate(-90 280 200)"/>
+  <g fill="none" stroke="#5EE29A" stroke-width="10" stroke-linecap="round">
+    <circle cx="280" cy="135" r="14"/>
+    <path d="M280 149 V268 M246 172 H314 M212 226 Q216 268 280 270 Q344 268 348 226"/>
+  </g>
+  <path d="M202 232 L212 212 L222 232 Z M338 232 L348 212 L358 232 Z" fill="#5EE29A"/>
+  <text x="470" y="185" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="92" font-weight="700" letter-spacing="14" fill="#EFF4F1">ANCHOR</text>
+  <text x="474" y="245" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="32" fill="#8E9A94">Stay anchored. Skip the endless scroll.</text>
+  <text x="474" y="300" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#5EE29A">Reels · Shorts · Spotlight · TikTok · Moj · Josh · ShareChat</text>
+</svg>
